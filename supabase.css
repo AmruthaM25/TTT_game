@@ -1,0 +1,76 @@
+/* =====================================================
+   supabase.css — DB Status Banner Styles
+   ===================================================== */
+
+/* ── Connection Status Banner ── */
+.db-banner {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 99px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+  white-space: nowrap;
+  animation: bannerSlideUp 0.4s cubic-bezier(0.34,1.56,0.64,1) forwards;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+@keyframes bannerSlideUp {
+  from { opacity: 0; transform: translateX(-50%) translateY(20px); }
+  to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+.banner-fade {
+  opacity: 0 !important;
+  transform: translateX(-50%) translateY(10px) !important;
+}
+
+/* Online — green */
+.banner-online {
+  background: rgba(16, 185, 129, 0.15);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  color: #34d399;
+}
+
+/* Offline — muted */
+.banner-offline {
+  background: rgba(100, 116, 139, 0.15);
+  border: 1px solid rgba(100, 116, 139, 0.35);
+  color: #94a3b8;
+}
+
+/* Error — orange */
+.banner-error {
+  background: rgba(251, 146, 60, 0.15);
+  border: 1px solid rgba(251, 146, 60, 0.4);
+  color: #fb923c;
+}
+
+/* ── Leaderboard Entry Styling ── */
+.leaderboard-entry {
+  background: linear-gradient(
+    135deg,
+    rgba(59, 130, 246, 0.06),
+    rgba(236, 72, 153, 0.04)
+  );
+}
+.leaderboard-entry:first-child {
+  border-color: rgba(250, 204, 21, 0.35);
+  background: linear-gradient(135deg, rgba(250,204,21,0.08), transparent);
+}
+.leaderboard-entry:nth-child(2) {
+  border-color: rgba(148, 163, 184, 0.3);
+}
+.leaderboard-entry:nth-child(3) {
+  border-color: rgba(180, 120, 60, 0.3);
+}
